@@ -13,6 +13,28 @@ import { SCHOOL_KIND_LABEL, type SchoolKind } from '@/src/lib/taxonomy';
 
 const PAGE_SIZE = 24;
 
+// Македонска азбука - рачно подредување место Intl.Collator('mk'), бидејќи
+// поредокот на Ѓ/Д се разликува меѓу ICU верзиите (Node и прелистувачот), што
+// предизвикува hydration mismatch при првото прикажување.
+const MK_ALPHABET = 'абвгдѓежзѕијклљмнњопрстќуфхцчџш';
+const MK_RANK = new Map([...MK_ALPHABET].map((ch, i) => [ch, i]));
+
+function compareText(a: string, b: string): number {
+  const aa = [...a.toLowerCase()];
+  const bb = [...b.toLowerCase()];
+  const len = Math.min(aa.length, bb.length);
+  for (let i = 0; i < len; i++) {
+    const ca = aa[i]!;
+    const cb = bb[i]!;
+    const ra = MK_RANK.get(ca);
+    const rb = MK_RANK.get(cb);
+    const ka = ra ?? 1000 + (ca.codePointAt(0) ?? 0);
+    const kb = rb ?? 1000 + (cb.codePointAt(0) ?? 0);
+    if (ka !== kb) return ka - kb;
+  }
+  return aa.length - bb.length;
+}
+
 interface TypeGroupOption {
   slug: string;
   label: string;
@@ -129,11 +151,10 @@ export function Directory({ records, places, typeGroups }: Props) {
     if (hasPhone) list = list.filter((l) => l.contacts.phones.length > 0);
     if (hasCoords) list = list.filter((l) => l.location.lat !== null);
 
-    const collator = new Intl.Collator('mk');
     list.sort((a, b) => {
-      if (sort === 'place') return collator.compare(a.location.place, b.location.place) || collator.compare(a.name, b.name);
+      if (sort === 'place') return compareText(a.location.place, b.location.place) || compareText(a.name, b.name);
       if (sort === 'fund') return (b.cobiss.stats2024.fund ?? -1) - (a.cobiss.stats2024.fund ?? -1);
-      return collator.compare(a.name, b.name);
+      return compareText(a.name, b.name);
     });
     return list;
   }, [records, fuse, query, typeGroup, activeSchoolKind, place, verifiedOnly, hasWebsite, hasPhone, hasCoords, sort]);

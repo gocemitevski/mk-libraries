@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Icon } from '@/components/icon';
-import { displayUrl, directionsHref, telHref } from '@/lib/format';
+import { displayUrl, directionsHref, formatNumber, telHref } from '@/lib/format';
 import { websiteHref } from '@/lib/links';
 import { SCHOOL_KIND_LABEL, type SchoolKind } from '@/src/lib/taxonomy';
 
@@ -121,7 +121,7 @@ export function LibraryCard({
 
         {library.cobiss.stats2024.fund !== null && (
           <p className="card-text small mb-2 text-secondary">
-            Фонд (COBISS 2024): <strong className="stat-number">{library.cobiss.stats2024.fund.toLocaleString('mk-MK')}</strong> примероци
+            Фонд (COBISS 2024): <strong className="stat-number">{formatNumber(library.cobiss.stats2024.fund)}</strong> примероци
           </p>
         )}
 
