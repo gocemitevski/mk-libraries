@@ -49,6 +49,16 @@ export default function StatsPage() {
       label: `${plural(stats.totals.records, NOUNS.запис)} вкупно`,
       sub: `од нив ${stats.totals.public} се прикажани`,
     },
+    {
+      value: stats.totals.libraries,
+      label: plural(stats.totals.libraries, NOUNS.библиотека),
+      sub: 'без училишните',
+    },
+    {
+      value: stats.totals.schools.total,
+      label: plural(stats.totals.schools.total, NOUNS['училишна библиотека']),
+      sub: `${stats.totals.schools.osnovno} во основни, ${stats.totals.schools.sredno} во средни училишта`,
+    },
     { value: stats.geography.places, label: 'населени места', sub: `од ${coverage.length} општини` },
     { value: stats.cobiss.fund, label: 'примероци во COBISS', sub: `во ${stats.cobiss.libraries} библиотеки` },
     { value: stats.sources.bySource.length, label: 'различни извори', sub: `просечно ${stats.sources.averagePerRecord} по запис` },
@@ -140,7 +150,7 @@ export default function StatsPage() {
                 </div>
               ))}
               <p className="card-text small text-secondary mt-3 mb-0">
-                Овие шест групи се и индексираните страници на /tipovi/.
+                Овие седум групи се и индексираните страници на /tipovi/.
               </p>
             </div>
           </div>

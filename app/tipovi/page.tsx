@@ -9,7 +9,7 @@ import { SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Библиотеки по тип',
-  description: `Шест групи библиотеки во Северна Македонија - национални, јавни, високошколски, специјализирани, подрачни ограноци и останати. ${formatNumber(publicLibraries.length)} ${plural(publicLibraries.length, NOUNS.запис)} вкупно.`,
+  description: `Седум групи библиотеки во Северна Македонија - национални, јавни, високошколски, специјализирани, ограноци, училишни и останати. ${formatNumber(publicLibraries.length)} ${plural(publicLibraries.length, NOUNS.запис)} вкупно.`,
   alternates: { canonical: '/tipovi/' },
 };
 
@@ -31,7 +31,7 @@ export default function TypesPage() {
       <header className="mt-3 mb-4">
         <h1 className="mb-2">Библиотеки по тип</h1>
         <p className="text-secondary mb-0">
-          Изворните податоци користат десет стандардизирани типа. Овде се групирани во шест групи за полесно
+          Изворните податоци користат десет стандардизирани типа. Овде се групирани во седум групи за полесно
           прелистување; засебниот тип „Не е библиотека“ останува во базата, но не се прикажува во адресарот.
         </p>
       </header>

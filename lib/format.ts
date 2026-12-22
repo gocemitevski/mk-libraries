@@ -1,9 +1,16 @@
 /** Форматирање на броеви и датуми на македонски. */
 
-const numberFormat = new Intl.NumberFormat('mk-MK');
-
+/**
+ * Групира целиот дел по три цифри со „.“ (македонски стандард) - рачно, за да
+ * не зависи од ICU податоците во околината. `Intl.NumberFormat('mk-MK')`
+ * враќа различен резултат во Node и во прелистувач без македонски locale (на пр.
+ * „167.393“ наспроти „167,393“), што дава hydration mismatch.
+ */
 export function formatNumber(value: number): string {
-  return numberFormat.format(value);
+  if (!Number.isFinite(value)) return String(value);
+  const [intPart, fracPart] = String(Math.abs(value)).split('.');
+  const grouped = (intPart ?? '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${value < 0 ? '-' : ''}${grouped}${fracPart ? `,${fracPart}` : ''}`;
 }
 
 /**
@@ -34,6 +41,7 @@ export const NOUNS = {
   место: ['место', 'места', 'места'],
   'населено место': ['населено место', 'населени места', 'населени места'],
   библиотека: ['библиотека', 'библиотеки', 'библиотеки'],
+  'училишна библиотека': ['училишна библиотека', 'училишни библиотеки', 'училишни библиотеки'],
   страница: ['страница', 'страници', 'страници'],
 } as const satisfies Record<string, PluralForms>;
 

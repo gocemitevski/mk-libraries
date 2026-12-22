@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Icon } from '@/components/icon';
-import { LibraryCard, TypeBadge, VerificationBadge } from '@/components/library-card';
+import { LibraryCard, TypeBadge, VerificationBadge, SchoolKindBadge } from '@/components/library-card';
 import { JsonLd, libraryJsonLd, libraryMetaDescription } from '@/lib/seo';
 import { formatDayNames, formatMkTime, parseHours } from '@/lib/hours';
 import { commonsImageUrl } from '@/lib/commons';
@@ -146,6 +146,7 @@ export default async function LibraryPage({ params }: Props) {
             <h1 className="mb-3">{library.name}</h1>
             <div className="d-flex flex-wrap gap-2 mb-3">
               <TypeBadge library={library} />
+              <SchoolKindBadge kind={library.schoolKind} />
               <VerificationBadge library={library} />
               {library.needsCheck && (
                 <span className="badge text-truncate flex-shrink-0 badge-unverified">Податокот е во проверка</span>

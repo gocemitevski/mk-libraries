@@ -4,7 +4,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 import { LazyCoverageMap } from '@/components/lazy-coverage-map';
 import { Icon } from '@/components/icon';
 import { JsonLd, itemListJsonLd, SITE_URL } from '@/lib/seo';
-import { coverage, mapPlaces, publicLibraries, recordCountsBySlug, stats } from '@/lib/data';
+import { coverage, mapPlaces, places, publicLibraries, recordCountsBySlug, stats } from '@/lib/data';
 import { formatNumber, NOUNS, plural } from '@/lib/format';
 
 export const metadata: Metadata = {
@@ -71,7 +71,11 @@ export default function CoveragePage() {
         <p className="small text-secondary mt-2 mb-0">
           Точките по населено место се <strong>приближни</strong> - ги користиме центроидите на местата
           бидејќи само {stats.geography.exactCoordinates} од {formatNumber(stats.totals.records)}{' '}
-          {plural(stats.totals.records, NOUNS.запис)} имаат точни координати. Општинските граници се од
+          {plural(stats.totals.records, NOUNS.запис)} имаат точни координати.{' '}
+          {places.length - mapPlaces.length > 0 && (
+            <>За {places.length - mapPlaces.length} помали места сè уште нема координати, па немаат точка. </>
+          )}
+          Дел од координатите се од GeoNames (CC BY 4.0). Општинските граници се од
           geoBoundaries (CC BY 4.0). За точна адреса, погледнете ја страницата на библиотеката.
         </p>
       </section>
@@ -98,7 +102,7 @@ export default function CoveragePage() {
                       <span className="badge text-truncate flex-shrink-0 bg-secondary-subtle text-secondary-emphasis">{entries.length}</span>
                     </h3>
                     <span className="visually-hidden">
-                      Општини со статус: {group.label}. Колоните „Јавни / Ограноци / Останати“ се
+                      Општини со статус: {group.label}. Колоните „Јавни / Ограноци / Останати / Училишни“ се
                       класификација од изворните податоци; „Записи“ е бројот што се прикажува во базата.
                     </span>
                   </caption>
@@ -108,6 +112,7 @@ export default function CoveragePage() {
                       <th scope="col" className="text-end">Јавни</th>
                       <th scope="col" className="text-end">Ограноци</th>
                       <th scope="col" className="text-end">Останати</th>
+                      <th scope="col" className="text-end">Училишни</th>
                       <th scope="col" className="text-end">Записи во базата</th>
                       <th scope="col">Јавни библиотеки (називи)</th>
                       <th scope="col">Забелешка</th>
@@ -122,6 +127,7 @@ export default function CoveragePage() {
                         <td className="text-end">{c.publicCount}</td>
                         <td className="text-end">{c.branchCount}</td>
                         <td className="text-end">{c.otherCount}</td>
+                        <td className="text-end">{c.schoolCount}</td>
                         <td className="text-end">{recordCountsBySlug[c.slug] ?? 0}</td>
                         <td>
                           {c.publicNames.length > 0 ? (

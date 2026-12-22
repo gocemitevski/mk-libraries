@@ -18,12 +18,33 @@ export type TypeSlug =
 export interface TypeMeta {
   label: string;
   shortLabel: string;
-  /** Групирање за /tipovi/[group] - 6 индексирани страници, не 10. */
+  /** Групирање за /tipovi/[group] - 7 индексирани страници, не 10. */
   group: TypeGroup;
   description: string;
 }
 
-export type TypeGroup = 'nacionalni' | 'javni' | 'visokoskolski' | 'specijalizirani' | 'ogranoci' | 'ostanati';
+export type TypeGroup =
+  | 'nacionalni'
+  | 'javni'
+  | 'visokoskolski'
+  | 'specijalizirani'
+  | 'ogranoci'
+  | 'ucilisni'
+  | 'ostanati';
+
+/** Вид на училиште - пополнет само кај училишните библиотеки. */
+export type SchoolKind = 'osnovno' | 'sredno';
+
+/** „Вид на училиште“ во изворните податоци → шифра. */
+export const SCHOOL_KIND: Record<string, SchoolKind> = {
+  'Основно училиште': 'osnovno',
+  'Средно училиште': 'sredno',
+};
+
+export const SCHOOL_KIND_LABEL: Record<SchoolKind, string> = {
+  osnovno: 'Основно училиште',
+  sredno: 'Средно училиште',
+};
 
 export const TYPE_GROUP_LABEL: Record<TypeGroup, string> = {
   nacionalni: 'Национални библиотеки',
@@ -31,6 +52,7 @@ export const TYPE_GROUP_LABEL: Record<TypeGroup, string> = {
   visokoskolski: 'Високошколски библиотеки',
   specijalizirani: 'Специјализирани библиотеки',
   ogranoci: 'Подрачни библиотеки и ограноци',
+  ucilisni: 'Училишни библиотеки',
   ostanati: 'Останати библиотеки и читални',
 };
 
@@ -69,7 +91,7 @@ export const TYPES: Record<string, TypeMeta> = {
   'Училишна библиотека': {
     label: 'Училишна библиотека',
     shortLabel: 'Училишна',
-    group: 'ostanati',
+    group: 'ucilisni',
     description: 'Библиотеки при основни и средни училишта.',
   },
   'Странски културен центар / читална / катче': {
@@ -104,6 +126,7 @@ export const TYPE_GROUP_ORDER: TypeGroup[] = [
   'visokoskolski',
   'specijalizirani',
   'ogranoci',
+  'ucilisni',
   'ostanati',
 ];
 

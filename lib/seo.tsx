@@ -1,4 +1,5 @@
 import type { Library } from '@/src/lib/schema';
+import { SCHOOL_KIND_LABEL } from '@/src/lib/taxonomy';
 import { libraries, publicLibraries, stats } from '@/lib/data';
 import { schemaOrgOpeningHours } from '@/lib/hours';
 import { formatNumber } from '@/lib/format';
@@ -81,7 +82,10 @@ export function libraryJsonLd(library: Library, url: string): Record<string, unk
 
 /** Деловите на описот: тип, адреса, место. */
 function descriptionBits(library: Library): string[] {
-  return [library.typeLabel, library.location.address, library.location.place].filter(
+  const type = library.schoolKind
+    ? `${library.typeLabel}, ${SCHOOL_KIND_LABEL[library.schoolKind].toLowerCase()}`
+    : library.typeLabel;
+  return [type, library.location.address, library.location.place].filter(
     (bit): bit is string => Boolean(bit),
   );
 }
@@ -98,10 +102,10 @@ function baseMetaDescription(library: Library): string {
   return `${descriptionBits(library).join(' · ')}.${fundLine(library)} Податоци и извори.`;
 }
 
-/** Страниците чиј мета-опис се повторува со друга: 30 записи од ист тип во
- *  истото место и без адреса (18 скопски факултети, 8 институти, 2 училишта,
- *  2 ограноци). Тие го додаваат и името - единственото поле што ги разликува -
- *  а останатите 122 остануваат како што се. Сетот се пресметува од базата,
+/** Страниците чиј мета-опис се повторува со друга: записи од ист тип во
+ *  истото место и со иста адреса или без неа (факултети, институти, училишта,
+ *  ограноци). Тие го додаваат и името - единственото поле што ги разликува -
+ *  а останатите остануваат како што се. Сетот се пресметува од базата,
  *  па ако се смени записот, описот го следи. */
 const metaCounts = new Map<string, number>();
 for (const l of libraries) {

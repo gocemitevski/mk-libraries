@@ -9,8 +9,31 @@ import { useDisclosure } from '@/components/ui/behaviour';
 import { Offcanvas } from '@/components/ui/overlay';
 import { websiteHref } from '@/lib/links';
 import type { DirectoryRecord } from '@/lib/search';
+import { SCHOOL_KIND_LABEL, type SchoolKind } from '@/src/lib/taxonomy';
 
 const PAGE_SIZE = 24;
+
+// Македонска азбука - рачно подредување место Intl.Collator('mk'), бидејќи
+// поредокот на Ѓ/Д се разликува меѓу ICU верзиите (Node и прелистувачот), што
+// предизвикува hydration mismatch при првото прикажување.
+const MK_ALPHABET = 'абвгдѓежзѕијклљмнњопрстќуфхцчџш';
+const MK_RANK = new Map([...MK_ALPHABET].map((ch, i) => [ch, i]));
+
+function compareText(a: string, b: string): number {
+  const aa = [...a.toLowerCase()];
+  const bb = [...b.toLowerCase()];
+  const len = Math.min(aa.length, bb.length);
+  for (let i = 0; i < len; i++) {
+    const ca = aa[i]!;
+    const cb = bb[i]!;
+    const ra = MK_RANK.get(ca);
+    const rb = MK_RANK.get(cb);
+    const ka = ra ?? 1000 + (ca.codePointAt(0) ?? 0);
+    const kb = rb ?? 1000 + (cb.codePointAt(0) ?? 0);
+    if (ka !== kb) return ka - kb;
+  }
+  return aa.length - bb.length;
+}
 
 interface TypeGroupOption {
   slug: string;
@@ -41,6 +64,8 @@ export function Directory({ records, places, typeGroups }: Props) {
 
   const [query, setQuery] = useState('');
   const [typeGroup, setTypeGroup] = useState('');
+  // Важи само во групата „Училишни“ - инаку филтерот не се прикажува.
+  const [schoolKind, setSchoolKind] = useState('');
   const [place, setPlace] = useState('');
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [hasWebsite, setHasWebsite] = useState(false);
@@ -48,6 +73,8 @@ export function Directory({ records, places, typeGroups }: Props) {
   const [hasCoords, setHasCoords] = useState(false);
   const [sort, setSort] = useState<SortKey>('name');
   const [page, setPage] = useState(1);
+
+  const activeSchoolKind = typeGroup === 'ucilisni' ? schoolKind : '';
 
   // Филтерската табла се прикажува двапати (колона на десктоп и Offcanvas на
   // телефон). Секоја копија добива свој префикс за id/name - инаку би имало
@@ -63,8 +90,14 @@ export function Directory({ records, places, typeGroups }: Props) {
       const params = new URLSearchParams(window.location.search);
       setQuery(params.get('q') ?? '');
       setTypeGroup(params.get('tip') ?? '');
+      setSchoolKind(params.get('uciliste') ?? '');
       setPlace(params.get('grad') ?? '');
       setVerifiedOnly(params.get('potvrdeni') === '1');
+      setHasWebsite(params.get('mrezno') === '1');
+      setHasPhone(params.get('telefon') === '1');
+      setHasCoords(params.get('koordinati') === '1');
+      const sortParam = params.get('podredi');
+      setSort(sortParam === 'place' || sortParam === 'fund' ? sortParam : 'name');
       setPage(Math.max(1, Number(params.get('stranica') ?? '1') || 1));
     };
 
@@ -82,12 +115,29 @@ export function Directory({ records, places, typeGroups }: Props) {
     const params = new URLSearchParams();
     if (query.trim()) params.set('q', query.trim());
     if (typeGroup) params.set('tip', typeGroup);
+    if (activeSchoolKind) params.set('uciliste', activeSchoolKind);
     if (place) params.set('grad', place);
     if (verifiedOnly) params.set('potvrdeni', '1');
+    if (hasWebsite) params.set('mrezno', '1');
+    if (hasPhone) params.set('telefon', '1');
+    if (hasCoords) params.set('koordinati', '1');
+    if (sort !== 'name') params.set('podredi', sort);
     if (page > 1) params.set('stranica', String(page));
     const qs = params.toString();
     window.history.replaceState(window.history.state, '', `${pathname}${qs ? `?${qs}` : ''}`);
-  }, [pathname, query, typeGroup, place, verifiedOnly, page]);
+  }, [
+    pathname,
+    query,
+    typeGroup,
+    activeSchoolKind,
+    place,
+    verifiedOnly,
+    hasWebsite,
+    hasPhone,
+    hasCoords,
+    sort,
+    page,
+  ]);
 
   const fuse = useMemo(
     () =>
@@ -110,9 +160,10 @@ export function Directory({ records, places, typeGroups }: Props) {
 
   const filtered = useMemo(() => {
     const q = query.trim();
-    let list = q.length >= 2 ? fuse.search(q, { limit: 500 }).map((r) => r.item) : [...records];
+    let list = q.length >= 2 ? fuse.search(q).map((r) => r.item) : [...records];
 
     if (typeGroup) list = list.filter((l) => l.typeGroup === typeGroup);
+    if (activeSchoolKind) list = list.filter((l) => l.schoolKind === activeSchoolKind);
     if (place) list = list.filter((l) => l.location.place === place);
     if (verifiedOnly) list = list.filter((l) => l.verification.level === 'confirmed');
     // `websiteHref` ги отфрла мртвите домени, исто како картичката - инаку
@@ -121,23 +172,25 @@ export function Directory({ records, places, typeGroups }: Props) {
     if (hasPhone) list = list.filter((l) => l.contacts.phones.length > 0);
     if (hasCoords) list = list.filter((l) => l.location.lat !== null);
 
-    const collator = new Intl.Collator('mk');
     list.sort((a, b) => {
-      if (sort === 'place') return collator.compare(a.location.place, b.location.place) || collator.compare(a.name, b.name);
+      if (sort === 'place') return compareText(a.location.place, b.location.place) || compareText(a.name, b.name);
       if (sort === 'fund') return (b.cobiss.stats2024.fund ?? -1) - (a.cobiss.stats2024.fund ?? -1);
-      return collator.compare(a.name, b.name);
+      return compareText(a.name, b.name);
     });
     return list;
-  }, [records, fuse, query, typeGroup, place, verifiedOnly, hasWebsite, hasPhone, hasCoords, sort]);
+  }, [records, fuse, query, typeGroup, activeSchoolKind, place, verifiedOnly, hasWebsite, hasPhone, hasCoords, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const activeFilterCount = [typeGroup, place, verifiedOnly, hasWebsite, hasPhone, hasCoords].filter(Boolean).length;
+  const activeFilterCount = [typeGroup, activeSchoolKind, place, verifiedOnly, hasWebsite, hasPhone, hasCoords].filter(
+    Boolean,
+  ).length;
 
   const reset = () => {
     setTypeGroup('');
+    setSchoolKind('');
     setPlace('');
     setVerifiedOnly(false);
     setHasWebsite(false);
@@ -196,6 +249,32 @@ export function Directory({ records, places, typeGroups }: Props) {
           ))}
         </div>
       </div>
+
+      {typeGroup === 'ucilisni' && (
+        <div className="filter-group mb-4">
+          <h3 className="h6 mb-2">Вид на училиште</h3>
+          <div className="d-flex flex-column gap-1">
+            {['', ...(Object.keys(SCHOOL_KIND_LABEL) as SchoolKind[])].map((kind) => (
+              <div className="form-check" key={kind || 'all'}>
+                <input
+                  className="form-check-input"
+                  type="radio"
+                  name={`${uid}-${idPrefix}-school`}
+                  id={`${uid}-${idPrefix}-school-${kind || 'all'}`}
+                  checked={schoolKind === kind}
+                  onChange={() => {
+                    setSchoolKind(kind);
+                    setPage(1);
+                  }}
+                />
+                <label className="form-check-label" htmlFor={`${uid}-${idPrefix}-school-${kind || 'all'}`}>
+                  {kind ? SCHOOL_KIND_LABEL[kind as SchoolKind] : 'Сите училишта'}
+                </label>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="filter-group mb-4">
         <h3 className="h6 mb-2">Населено место</h3>

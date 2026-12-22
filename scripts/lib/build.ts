@@ -8,6 +8,7 @@ import {
   DZS_CATEGORY,
   DZS_LABEL,
   IS_LIBRARY,
+  SCHOOL_KIND,
   TYPES,
   TYPE_GROUP_LABEL,
   TYPE_SLUG_BY_LABEL,
@@ -120,6 +121,7 @@ const C = {
   sources: 'Извори',
   sourcesCount: 'Број на извори',
   parent: 'Во состав на / матична установа',
+  schoolKind: 'Вид на училиште',
 } as const;
 
 export interface BuildIssue {
@@ -269,6 +271,10 @@ function parseMaster(rows: Row[], issues: BuildIssue[]): Library[] {
     }
     const typeSlug = typeSlugOf(typeLabel);
 
+    if (typeSlug === 'ucilisna' && !SCHOOL_KIND[str(row, C.schoolKind)]) {
+      issues.push({ level: 'error', id, field: C.schoolKind, message: 'училишна библиотека без вид на училиште' });
+    }
+
     const libCode = IS_LIBRARY[str(row, C.isLibrary)]?.code ?? 'uncertain';
     const verRaw = str(row, C.verification);
     const verPrefix = verRaw.split(/[–-]/)[0].trim();
@@ -326,6 +332,7 @@ function parseMaster(rows: Row[], issues: BuildIssue[]): Library[] {
       type: typeSlug,
       typeLabel: typeMeta?.label ?? typeLabel,
       typeGroup: typeMeta?.group ?? 'ostanati',
+      schoolKind: SCHOOL_KIND[str(row, C.schoolKind)] ?? null,
       dzsCategory: DZS_CATEGORY[str(row, C.dzs)] ?? 'neutvrdeno',
       dzsLabel: DZS_LABEL[DZS_CATEGORY[str(row, C.dzs)] ?? 'neutvrdeno'],
       isLibrary: libCode,
@@ -458,6 +465,7 @@ function parseCoverage(rows: Row[], issues: BuildIssue[]): CoverageEntry[] {
       publicCount: num(row, 'Јавни библиотеки (мастер)') ?? 0,
       branchCount: num(row, 'Огранци / подрачни (мастер)') ?? 0,
       otherCount: num(row, 'Други библиотеки (мастер)') ?? 0,
+      schoolCount: num(row, 'Училишни библиотеки (мастер)') ?? 0,
       publicNames: splitMulti(str(row, 'Јавни библиотеки – називи')),
       culturalHomes: str(row, 'Домови/центри за култура во ЦР') || null,
       priority,
@@ -616,6 +624,7 @@ function computeStats(input: {
 }): Stats {
   const { libraries, coverage, provenance, dzsRows, officialTotal } = input;
   const pub = libraries.filter((l) => l.public);
+  const schools = pub.filter((l) => l.type === 'ucilisna');
 
   const countBy = (items: Library[], key: (l: Library) => string) => {
     const map = new Map<string, number>();
@@ -655,6 +664,12 @@ function computeStats(input: {
       records: libraries.length,
       public: pub.length,
       excluded: libraries.length - pub.length,
+      libraries: pub.length - schools.length,
+      schools: {
+        total: schools.length,
+        osnovno: schools.filter((l) => l.schoolKind === 'osnovno').length,
+        sredno: schools.filter((l) => l.schoolKind === 'sredno').length,
+      },
       byType: typeCounts.map(([slug, count]) =>
         countItem(slug, TYPES[Object.keys(TYPES).find((k) => typeSlugOf(k) === slug) ?? '']?.shortLabel ?? slug, count),
       ),

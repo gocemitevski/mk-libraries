@@ -4,14 +4,14 @@ import { Icon } from '@/components/icon';
 import { SearchBox } from '@/components/search-box';
 import { TypeBadge } from '@/components/library-card';
 import { JsonLd, websiteJsonLd } from '@/lib/seo';
-import { coverage, places, publicLibraries, stats, typeGroups } from '@/lib/data';
+import { places, publicLibraries, stats, typeGroups } from '@/lib/data';
 import { searchIndex } from '@/lib/search';
 import { formatNumber } from '@/lib/format';
 
 export const metadata: Metadata = {
   title: 'Библиотеки во Северна Македонија - адресар',
   description:
-    `${stats.totals.public} библиотеки во ${stats.geography.places} населени места. Пребарајте по име, населено место или тип и најдете адреса, телефон, мрежно место и податоци од COBISS.`,
+    `${stats.totals.libraries} библиотеки и ${stats.totals.schools.total} училишни библиотеки во ${stats.geography.places} населени места. Најдете адреса, телефон, мрежно место и податоци од COBISS.`,
   alternates: { canonical: '/' },
 };
 
@@ -32,12 +32,12 @@ export default function HomePage() {
           <div className="row align-items-center g-lg-5">
             <div className="col-lg-7">
               <h1 className="display-5 display-md-3 mb-3">
-                {stats.totals.public} библиотеки
+                {stats.totals.libraries} библиотеки
                 <br className="d-none d-md-block" /> во Северна Македонија
               </h1>
               <p className="lead mb-4">
                 Еден пребарувач за целиот библиотечен систем - од НУБ „Св. Климент Охридски“ до
-                подрачните ограноци. Податоците се собрани и проверени од {stats.sources.bySource.length} јавни извори.
+                подрачните ограноци, и посебно {formatNumber(stats.totals.schools.total)} училишни библиотеки. Податоците се собрани и проверени од {stats.sources.bySource.length} јавни извори.
               </p>
               <SearchBox records={searchIndex} />
               <p className="small mt-3 mb-lg-0 text-white-50">
@@ -51,9 +51,9 @@ export default function HomePage() {
             <div className="col-lg-5">
               <div className="row g-3">
                 {[
-                  { value: stats.totals.public, label: 'библиотеки', icon: 'bookshelf' as const },
+                  { value: stats.totals.libraries, label: 'библиотеки', icon: 'bookshelf' as const },
+                  { value: stats.totals.schools.total, label: 'училишни библиотеки', icon: 'buildings' as const },
                   { value: stats.geography.places, label: 'населени места', icon: 'geo-alt' as const },
-                  { value: coverage.length, label: 'општини', icon: 'buildings' as const },
                   { value: stats.cobiss.fund, label: 'примероци во COBISS', icon: 'stack' as const },
                 ].map((s) => (
                   <div className="col-6" key={s.label}>
