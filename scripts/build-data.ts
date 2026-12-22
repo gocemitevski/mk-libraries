@@ -9,6 +9,7 @@ import path from 'node:path';
 import { buildAll, DATA_DIR, MASTER_XLSX } from './lib/build.ts';
 import type { Library } from '../src/lib/schema.ts';
 import { toSearchRecord } from '../src/lib/search-index.ts';
+import { SCHOOL_KIND_LABEL } from '../src/lib/taxonomy.ts';
 
 const checkOnly = process.argv.includes('--check');
 
@@ -35,7 +36,7 @@ function toCsv(rows: unknown[][]): string {
 
 function buildCsv(libraries: Library[]): string {
   const header = [
-    'id', 'slug', 'назив', 'краток назив', 'тип', 'тип (група)', 'населено место',
+    'id', 'slug', 'назив', 'краток назив', 'тип', 'тип (група)', 'вид на училиште', 'населено место',
     'општина / дел од град', 'адреса', 'поштенски број', 'телефони', 'е-пошта',
     'мрежно место', 'сигла COBISS', 'фонд 2024', 'верификација', 'сигурност',
     'датум на проверка', 'ДЗС категорија', 'статус', 'матична библиотека',
@@ -48,6 +49,7 @@ function buildCsv(libraries: Library[]): string {
     l.shortName ?? '',
     l.typeLabel,
     l.typeGroup,
+    l.schoolKind ? SCHOOL_KIND_LABEL[l.schoolKind] : '',
     l.location.place,
     l.location.municipality ?? '',
     l.location.address ?? '',

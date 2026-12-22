@@ -69,9 +69,9 @@ describe('транслитерација и нормализација', () => {
 });
 
 describe('мастер-база', () => {
-  it('ги содржи сите 152 записи, 144 прикажани', () => {
-    assert.equal(result.libraries.length, 152);
-    assert.equal(result.libraries.filter((l) => l.public).length, 144);
+  it('ги содржи сите 530 записи, 522 прикажани', () => {
+    assert.equal(result.libraries.length, 530);
+    assert.equal(result.libraries.filter((l) => l.public).length, 522);
     assert.equal(result.libraries.filter((l) => !l.public).length, 8);
   });
 
@@ -96,12 +96,12 @@ describe('мастер-база', () => {
   it('ги пресметува типовите како листот „Преглед“', () => {
     const expected: Record<string, number> = {
       'Високошколска / универзитетска библиотека': 36,
-      'Специјализирана библиотека': 31,
+      'Специјализирана библиотека': 32,
       'Јавна (локална/општинска) библиотека': 29,
-      'Подрачна библиотека / огранок': 22,
+      'Подрачна библиотека / огранок': 24,
       'Не е библиотека (друга дејност)': 8,
-      'Непознато – потребна проверка': 7,
-      'Училишна библиотека': 6,
+      'Непознато – потребна проверка': 5,
+      'Училишна библиотека': 383,
       'Национална библиотечна установа': 5,
       'Странски културен центар / читална / катче': 5,
       'Здружение / приватна библиотека': 3,
@@ -112,14 +112,14 @@ describe('мастер-база', () => {
   });
 
   it('ги пресметува верификацијата како листот „Преглед“', () => {
-    const counts = { confirmed: 113, partial: 17, unconfirmed: 22 };
+    const counts = { confirmed: 412, partial: 104, unconfirmed: 14 };
     for (const [level, count] of Object.entries(counts)) {
       assert.equal(result.libraries.filter((l) => l.verification.level === level).length, count, level);
     }
   });
 
   it('ги пресметува сигурноста како листот „Преглед“', () => {
-    const counts = { high: 82, medium: 11, single: 59 };
+    const counts = { high: 497, medium: 14, single: 19 };
     for (const [c, count] of Object.entries(counts)) {
       assert.equal(result.libraries.filter((l) => l.confidence === c).length, count, c);
     }
@@ -202,6 +202,26 @@ describe('мастер-база', () => {
   });
 });
 
+describe('училишни библиотеки', () => {
+  it('се бројат одделно и секоја има вид на училиште', () => {
+    const schools = result.libraries.filter((l) => l.type === 'ucilisna');
+    for (const l of schools) assert.ok(l.schoolKind, `${l.id}: вид на училиште`);
+    for (const l of result.libraries.filter((l) => l.type !== 'ucilisna')) assert.equal(l.schoolKind, null, l.id);
+    assert.deepEqual(result.stats.totals.schools, { total: 383, osnovno: 275, sredno: 108 });
+    assert.equal(result.stats.totals.libraries, 139);
+    assert.equal(result.stats.totals.libraries + result.stats.totals.schools.total, result.stats.totals.public);
+  });
+
+  it('се во посебна група, а не во „Останати“', () => {
+    for (const l of result.libraries) assert.equal(l.typeGroup === 'ucilisni', l.type === 'ucilisna', l.id);
+  });
+
+  it('збирот по општини е ист со бројот на училишни библиотеки', () => {
+    const sum = result.coverage.reduce((acc, c) => acc + c.schoolCount, 0);
+    assert.equal(sum, result.stats.totals.schools.total);
+  });
+});
+
 describe('безбедност и приватност (план §4.7)', () => {
   it('не објавува приватни телефони кај контакт-лица', () => {
     for (const l of result.libraries) {
@@ -237,11 +257,11 @@ describe('географија и покриеност', () => {
     assert.equal(new Set(slugs).size, slugs.length);
   });
 
-  it('ги пресметува приоритетите 35/11/35', () => {
+  it('ги пресметува приоритетите 34/13/34', () => {
     const none = result.coverage.filter((c) => c.priority === 'none').length;
     const medium = result.coverage.filter((c) => c.priority === 'medium').length;
     const high = result.coverage.filter((c) => c.priority === 'high').length;
-    assert.deepEqual({ none, medium, high }, { none: 35, medium: 11, high: 35 });
+    assert.deepEqual({ none, medium, high }, { none: 34, medium: 13, high: 34 });
   });
 
   it('општините со јавна библиотека имаат и барем еден назив', () => {
@@ -258,9 +278,9 @@ describe('географија и покриеност', () => {
 });
 
 describe('извори и трага на потекло', () => {
-  it('ги покрива сите 152 ID-а', () => {
+  it('ги покрива сите 530 ID-а', () => {
     const ids = Object.keys(result.provenance.byId);
-    assert.equal(ids.length, 152);
+    assert.equal(ids.length, 530);
     for (const l of result.libraries) assert.ok(result.provenance.byId[l.id]?.length, l.id);
   });
 
@@ -274,6 +294,9 @@ describe('извори и трага на потекло', () => {
     assert.equal(countInField('Википедија'), 19);
     assert.equal(countInField('Златна книга (zk.mk)'), 43);
     assert.equal(countInField('Централен регистар (дејност 91)'), 31);
+    assert.equal(countInField('НУБ (16.11.2026)'), 469);
+    assert.equal(countInField('НУБ – адресар 2013'), 40);
+    assert.equal(countInField('МОН (24.11.2026)'), 409);
   });
 
   it('провенансот ги покрива сите извори од колоната „Извори“', () => {
@@ -304,9 +327,9 @@ describe('извори и трага на потекло', () => {
 });
 
 describe('ДЗС и статистика', () => {
-  it('ги пресметува бројките 170 / 102', () => {
+  it('ги пресметува бројките 170 / 103', () => {
     assert.equal(result.stats.dzs.officialTotal, 170);
-    assert.equal(result.stats.dzs.confirmedTotal, 102);
+    assert.equal(result.stats.dzs.confirmedTotal, 103);
     assert.equal(result.dzsRows.length, 6);
   });
 
@@ -317,8 +340,8 @@ describe('ДЗС и статистика', () => {
   });
 
   it('го пресметува просечниот број на извори', () => {
-    assert.ok(result.stats.sources.averagePerRecord >= 3 && result.stats.sources.averagePerRecord <= 4);
-    assert.equal(result.stats.sources.maxPerRecord, 14);
+    assert.ok(result.stats.sources.averagePerRecord >= 2 && result.stats.sources.averagePerRecord <= 3);
+    assert.equal(result.stats.sources.maxPerRecord, 16);
   });
 
   it('податоците се проверени на 12.10.2026', () => {

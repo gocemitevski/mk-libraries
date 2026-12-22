@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/za-proektot/`, lastModified: LASTMOD, changeFrequency: 'monthly', priority: 0.5 },
   ];
 
-  // Деталните страници - само 144-те прикажани записи. 8-те „не е библиотека“
+  // Деталните страници - само прикажаните записи. 8-те „не е библиотека“
   // записи носат robots: noindex, а noindex-URL-от не сме да биде во
   // sitemap (Google тоа го третира како противречие).
   const libraryRoutes: MetadataRoute.Sitemap = publicLibraries.map((l) => ({

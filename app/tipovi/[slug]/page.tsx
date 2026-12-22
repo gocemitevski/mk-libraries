@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { LibraryCard } from '@/components/library-card';
+import { SchoolList } from '@/components/school-list';
 import { JsonLd, itemListJsonLd, libraryDescription, OG_IMAGE, SITE_URL } from '@/lib/seo';
-import { getLibrariesByTypeGroup, typeGroupBySlug, typeGroups } from '@/lib/data';
+import { getLibrariesByTypeGroup, stats, typeGroupBySlug, typeGroups } from '@/lib/data';
 import { formatNumber, NOUNS, plural } from '@/lib/format';
 
 interface Props {
@@ -46,6 +47,17 @@ export default async function TypeGroupPage({ params }: Props) {
   const libraries = getLibrariesByTypeGroup(slug);
   const url = `${SITE_URL}/tipovi/${group.slug}/`;
 
+  // Училишните се стотици, па се список по општини, а не картички.
+  const byMunicipality = new Map<string, typeof libraries>();
+  for (const l of libraries) {
+    const name = l.location.municipality ?? 'Град Скопје';
+    byMunicipality.set(name, [...(byMunicipality.get(name) ?? []), l]);
+  }
+  const schoolsByMunicipality =
+    group.slug === 'ucilisni'
+      ? [...byMunicipality.entries()].sort(([a], [b]) => a.localeCompare(b, 'mk'))
+      : null;
+
   return (
     <div className="container py-4">
       <JsonLd
@@ -53,7 +65,7 @@ export default async function TypeGroupPage({ params }: Props) {
           libraries.map((l) => ({
             name: l.name,
             url: `${SITE_URL}/biblioteki/${l.slug}/`,
-            description: libraryDescription(l),
+            description: schoolsByMunicipality ? undefined : libraryDescription(l),
           })),
           group.label,
         )}
@@ -66,7 +78,14 @@ export default async function TypeGroupPage({ params }: Props) {
           {/* Бројачот е значка, не текст - инаку ја надминува главниот наслов. */}
           <span className="badge text-truncate flex-shrink-0 type-badge">{formatNumber(group.count)}</span>
         </div>
-        {group.types.length === 1 && (
+        {schoolsByMunicipality && (
+          <p className="text-secondary mb-0">
+            {formatNumber(stats.totals.schools.osnovno)} во основни и {formatNumber(stats.totals.schools.sredno)} во средни
+            училишта, според Министерството за образование и наука. Се бројат одделно од другите библиотеки.{' '}
+            <Link href="/biblioteki/?tip=ucilisni">Пребарај во адресарот</Link>
+          </p>
+        )}
+        {!schoolsByMunicipality && group.types.length === 1 && (
           <p className="text-secondary mb-0">
             Групата го опфаќа типот{' '}
             <strong className="text-body">„{group.types[0].label}“</strong>.
@@ -86,13 +105,27 @@ export default async function TypeGroupPage({ params }: Props) {
         )}
       </header>
 
-      <div className="row g-3">
-        {libraries.map((library) => (
-          <div className="col-md-6 col-xl-4" key={library.slug}>
-            <LibraryCard library={library} headingLevel="h2" />
-          </div>
-        ))}
-      </div>
+      {schoolsByMunicipality ? (
+        schoolsByMunicipality.map(([name, list]) => (
+          <section className="detail-section py-3" key={name}>
+            <h2 className="h5 hstack gap-2">
+              <span>{name}</span>
+              <span className="badge text-truncate flex-shrink-0 bg-secondary-subtle text-secondary-emphasis">
+                {list.length}
+              </span>
+            </h2>
+            <SchoolList libraries={list} />
+          </section>
+        ))
+      ) : (
+        <div className="row g-3">
+          {libraries.map((library) => (
+            <div className="col-md-6 col-xl-4" key={library.slug}>
+              <LibraryCard library={library} headingLevel="h2" />
+            </div>
+          ))}
+        </div>
+      )}
 
       <nav className="mt-5" aria-label="Други типови">
         <h2 className="mb-3">Други типови</h2>

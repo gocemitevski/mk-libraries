@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Icon } from '@/components/icon';
 import { displayUrl, directionsHref, telHref } from '@/lib/format';
 import { websiteHref } from '@/lib/links';
+import { SCHOOL_KIND_LABEL, type SchoolKind } from '@/src/lib/taxonomy';
 
 /**
  * Минималниот облик што го бараат картичката и значките.
@@ -16,6 +17,7 @@ export interface LibraryCardData {
   typeLabel: string;
   // slug на групата - го користиме за бојата на картичката (.type-<slug>)
   typeGroup: string;
+  schoolKind: SchoolKind | null;
   verification: { level: string; label: string; detail?: string | null };
   location: { place: string; address: string | null; lat: number | null; lon: number | null };
   parent: { name: string };
@@ -53,6 +55,14 @@ export function TypeBadge({
   // така што значката ја наследува нијансата на својата група.
   return (
     <span className={`badge text-truncate type-badge type-${library.typeGroup}`}>{library.typeLabel}</span>
+  );
+}
+
+/** Вид на училиште - само кај училишните библиотеки. */
+export function SchoolKindBadge({ kind }: { kind: SchoolKind | null }) {
+  if (!kind) return null;
+  return (
+    <span className="badge text-truncate bg-secondary-subtle text-secondary-emphasis">{SCHOOL_KIND_LABEL[kind]}</span>
   );
 }
 
@@ -94,6 +104,7 @@ export function LibraryCard({
 
         <div className="d-flex flex-wrap gap-2 mb-2">
           <TypeBadge library={library} />
+          <SchoolKindBadge kind={library.schoolKind} />
           <VerificationBadge library={library} compact />
         </div>
 

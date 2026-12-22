@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Icon } from '@/components/icon';
 import { LibraryCard } from '@/components/library-card';
+import { SCHOOL_CARD_LIMIT, SchoolList } from '@/components/school-list';
 import { JsonLd, itemListJsonLd, libraryDescription, OG_IMAGE, SITE_URL } from '@/lib/seo';
-import { coverage, coverageBySlug, getLibrariesForMunicipality, placeSlug, stats } from '@/lib/data';
+import { coverage, coverageBySlug, getLibrariesForMunicipality, isSchool, placeSlug, stats } from '@/lib/data';
 import { NOUNS, plural } from '@/lib/format';
 
 interface Props {
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!entry) return {};
 
   const title = `Библиотеки во општина ${entry.name}`;
-  const description = `${entry.priorityLabel} во општина ${entry.name}. ${entry.publicCount} јавни, ${entry.branchCount} ограноци и ${entry.otherCount} останати библиотеки во базата.`;
+  const description = `${entry.priorityLabel} во општина ${entry.name}. ${entry.publicCount} јавни, ${entry.branchCount} ограноци, ${entry.otherCount} останати и ${entry.schoolCount} училишни библиотеки во базата.`;
 
   return {
     title,
@@ -51,6 +52,9 @@ export default async function MunicipalityPage({ params }: Props) {
   if (!entry) notFound();
 
   const libraries = getLibrariesForMunicipality(entry.name);
+  const schools = libraries.filter(isSchool);
+  const others = libraries.filter((l) => !isSchool(l));
+  const schoolList = schools.length > SCHOOL_CARD_LIMIT;
   const url = `${SITE_URL}/opstini/${entry.slug}/`;
 
   // Библиотеките од оваа општина - ги групираме по населено место за подобар преглед.
@@ -94,8 +98,8 @@ export default async function MunicipalityPage({ params }: Props) {
           ) : (
             <>Нема записи што се водат на оваа општина.</>
           )}{' '}
-          Според изворните податоци: {entry.publicCount} јавни, {entry.branchCount} ограноци и{' '}
-          {entry.otherCount} останати.
+          Според изворните податоци: {entry.publicCount} јавни, {entry.branchCount} ограноци,{' '}
+          {entry.otherCount} останати и {entry.schoolCount} училишни.
         </p>
       </header>
 
@@ -146,12 +150,19 @@ export default async function MunicipalityPage({ params }: Props) {
           </section>
 
           <div className="row g-3">
-            {libraries.map((library) => (
+            {(schoolList ? others : [...others, ...schools]).map((library) => (
               <div className="col-md-6 col-xl-4" key={library.slug}>
                 <LibraryCard library={library} />
               </div>
             ))}
           </div>
+
+          {schoolList && (
+            <section className="mt-5" aria-labelledby="schools">
+              <h2 id="schools" className="h4 mb-3">Училишни библиотеки ({schools.length})</h2>
+              <SchoolList libraries={schools} />
+            </section>
+          )}
         </>
       )}
 

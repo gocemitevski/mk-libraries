@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { JsonLd, itemListJsonLd } from '@/lib/seo';
-import { places, publicLibraries } from '@/lib/data';
+import { places, publicLibraries, stats } from '@/lib/data';
 import { NOUNS, plural } from '@/lib/format';
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function PlacesPage() {
       <header className="mt-3 mb-4">
         <h1 className="mb-2">Библиотеки по населено место</h1>
         <p className="text-secondary mb-0">
-          {publicLibraries.length} библиотеки во {places.length} населени места. Скопје сочинува{' '}
+          {stats.totals.libraries} библиотеки и {stats.totals.schools.total} училишни библиотеки во {places.length} населени места. Скопје сочинува{' '}
           {Math.round(((places.find((p) => p.name === 'Скопје')?.count ?? 0) / publicLibraries.length) * 100)}% од
           сите записи.
         </p>

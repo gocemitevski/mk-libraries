@@ -43,6 +43,9 @@ const provenanceFile = provenanceJson as { byId: Record<string, ProvenanceEntry[
 /** Само записи што се прикажуваат во адресарот (не-библиотеките се исклучени). */
 export const publicLibraries = libraries.filter((l) => l.public);
 
+/** Училишните се бројат и прикажуваат одделно од другите библиотеки. */
+export const isSchool = (l: Library): boolean => l.type === 'ucilisna';
+
 export const librariesBySlug = new Map(libraries.map((l) => [l.slug, l]));
 export const librariesById = new Map(libraries.map((l) => [l.id, l]));
 
@@ -170,7 +173,7 @@ const placeNames = new Set(publicLibraries.map((l) => l.location.place));
  * Записите што припаѓаат на општина.
  *
  * Мастерот има дупла географија: `Населено место` и `Општина / дел од град`,
- * а второто е пополнето само кај 69 од 144-те прикажани записи. Затоа:
+ * а второто не е пополнето кај сите прикажани записи. Затоа:
  *  1. директен спој по општина (со отстранет додаток),
  *  2. ако општината е и населено место (33 од 81), ги додаваме и записите
  *     од тоа место што немаат утврдена општина - освен за Скопје, каде што
@@ -254,7 +257,7 @@ const centroidByName = new Map(
 
 /**
  * Центроидите по населено место за мапата (план §6): точките од записите се
- * само 10/152, па ги користиме центроидите на 42-те места. Секогаш се означени
+ * малку, па ги користиме центроидите на местата (Nominatim и GeoNames). Секогаш се означени
  * како приближни - вистинската адреса останува на деталната страница.
  */
 export const mapPlaces = places

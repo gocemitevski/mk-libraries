@@ -2,10 +2,21 @@
  "generatedAt": "2026-10-12T00:00:00.000Z",
  "dataVerifiedOn": "2026-10-12",
  "totals": {
-  "records": 152,
-  "public": 144,
+  "records": 530,
+  "public": 522,
   "excluded": 8,
+  "libraries": 139,
+  "schools": {
+   "total": 383,
+   "osnovno": 275,
+   "sredno": 108
+  },
   "byType": [
+   {
+    "slug": "ucilisna",
+    "label": "Училишна",
+    "count": 383
+   },
    {
     "slug": "visokoskolska",
     "label": "Високошколска",
@@ -14,7 +25,7 @@
    {
     "slug": "specijalizirana",
     "label": "Специјализирана",
-    "count": 31
+    "count": 32
    },
    {
     "slug": "javna",
@@ -24,17 +35,7 @@
    {
     "slug": "ogranok",
     "label": "Огранок",
-    "count": 22
-   },
-   {
-    "slug": "nepoznato",
-    "label": "Непознато",
-    "count": 7
-   },
-   {
-    "slug": "ucilisna",
-    "label": "Училишна",
-    "count": 6
+    "count": 24
    },
    {
     "slug": "nacionalna-ustanova",
@@ -47,12 +48,22 @@
     "count": 5
    },
    {
+    "slug": "nepoznato",
+    "label": "Непознато",
+    "count": 5
+   },
+   {
     "slug": "zdruzenie",
     "label": "Приватна",
     "count": 3
    }
   ],
   "byTypeGroup": [
+   {
+    "slug": "ucilisni",
+    "label": "Училишни библиотеки",
+    "count": 383
+   },
    {
     "slug": "visokoskolski",
     "label": "Високошколски библиотеки",
@@ -61,7 +72,7 @@
    {
     "slug": "specijalizirani",
     "label": "Специјализирани библиотеки",
-    "count": 31
+    "count": 32
    },
    {
     "slug": "javni",
@@ -71,12 +82,12 @@
    {
     "slug": "ogranoci",
     "label": "Подрачни библиотеки и ограноци",
-    "count": 22
+    "count": 24
    },
    {
     "slug": "ostanati",
     "label": "Останати библиотеки и читални",
-    "count": 21
+    "count": 13
    },
    {
     "slug": "nacionalni",
@@ -88,139 +99,139 @@
    {
     "slug": "confirmed",
     "label": "Потврдено",
-    "count": 112
+    "count": 411
    },
    {
     "slug": "partial",
     "label": "Делумно потврдено",
-    "count": 16
+    "count": 103
    },
    {
     "slug": "unconfirmed",
     "label": "Непотврдено",
-    "count": 16
+    "count": 8
    }
   ],
   "byVerificationAll": [
    {
     "slug": "confirmed",
     "label": "Потврдено",
-    "count": 113
-   },
-   {
-    "slug": "unconfirmed",
-    "label": "Непотврдено",
-    "count": 22
+    "count": 412
    },
    {
     "slug": "partial",
     "label": "Делумно потврдено",
-    "count": 17
+    "count": 104
+   },
+   {
+    "slug": "unconfirmed",
+    "label": "Непотврдено",
+    "count": 14
    }
   ],
   "byConfidence": [
    {
     "slug": "high",
     "label": "Висока сигурност",
-    "count": 80
-   },
-   {
-    "slug": "single",
-    "label": "Еден извор",
-    "count": 53
+    "count": 495
    },
    {
     "slug": "medium",
     "label": "Средна сигурност",
-    "count": 11
+    "count": 14
+   },
+   {
+    "slug": "single",
+    "label": "Еден извор",
+    "count": 13
    }
   ]
  },
  "geography": {
-  "places": 42,
+  "places": 157,
   "topPlaces": [
    {
     "slug": "skopje",
     "label": "Скопје",
-    "count": 81
+    "count": 180
    },
    {
     "slug": "bitola",
     "label": "Битола",
-    "count": 5
+    "count": 23
    },
    {
     "slug": "tetovo",
     "label": "Тетово",
-    "count": 5
+    "count": 18
    },
    {
     "slug": "prilep",
     "label": "Прилеп",
-    "count": 5
+    "count": 17
    },
    {
-    "slug": "gostivar",
-    "label": "Гостивар",
-    "count": 3
-   },
-   {
-    "slug": "struga",
-    "label": "Струга",
-    "count": 3
-   },
-   {
-    "slug": "ohrid",
-    "label": "Охрид",
-    "count": 2
+    "slug": "kumanovo",
+    "label": "Куманово",
+    "count": 14
    },
    {
     "slug": "shtip",
     "label": "Штип",
-    "count": 2
+    "count": 12
    },
    {
-    "slug": "veles",
-    "label": "Велес",
-    "count": 2
+    "slug": "ohrid",
+    "label": "Охрид",
+    "count": 11
    },
    {
-    "slug": "delchevo",
-    "label": "Делчево",
-    "count": 2
-   },
-   {
-    "slug": "kichevo",
-    "label": "Кичево",
-    "count": 2
-   },
-   {
-    "slug": "kriva-palanka",
-    "label": "Крива Паланка",
-    "count": 2
+    "slug": "kavadarci",
+    "label": "Кавадарци",
+    "count": 9
    },
    {
     "slug": "strumica",
     "label": "Струмица",
-    "count": 1
+    "count": 8
    },
    {
-    "slug": "vinica",
-    "label": "Виница",
-    "count": 1
+    "slug": "veles",
+    "label": "Велес",
+    "count": 8
    },
    {
-    "slug": "gevgelija",
-    "label": "Гевгелија",
-    "count": 1
+    "slug": "gostivar",
+    "label": "Гостивар",
+    "count": 8
+   },
+   {
+    "slug": "struga",
+    "label": "Струга",
+    "count": 7
+   },
+   {
+    "slug": "kochani",
+    "label": "Кочани",
+    "count": 6
+   },
+   {
+    "slug": "kichevo",
+    "label": "Кичево",
+    "count": 6
+   },
+   {
+    "slug": "kriva-palanka",
+    "label": "Крива Паланка",
+    "count": 5
    }
   ],
   "exactCoordinates": 10,
   "coverage": {
    "municipalities": 81,
-   "withLibrary": 35,
-   "partial": 11,
-   "none": 35
+   "withLibrary": 34,
+   "partial": 13,
+   "none": 34
   }
  },
  "cobiss": {
@@ -231,7 +242,7 @@
  },
  "dzs": {
   "officialTotal": 170,
-  "confirmedTotal": 102,
+  "confirmedTotal": 103,
   "rows": [
    {
     "category": "Национална библиотека",
@@ -247,7 +258,7 @@
     "confirmedInMaster": 4,
     "allInMaster": 4,
     "difference": 1,
-    "note": "МКТ наведува 4 (Битола, Охрид, Тетово, Штип). Петтата не е утврдена. „Кочо Рацин“ – Кичево е потврдено дел од НУ Центар за култура (не посебна библиотечна установа) и е прекласифицирана во јавни. Можна алтернатива: ДЗС да ги брои библиотеките во националните центри за култура – потребен е список од ДЗС."
+    "note": "МКТ наведува 4 (Битола, Охрид, Тетово, Штип). Петтата не е утврдена. „Кочо Рацин“ – Кичево е потврдено дел од НУ Центар за култура (не посебна библиотечна установа) и е прекласифицирана во јавни. Можна алтернатива: ДЗС да ги брои библиотеките во националните центри за култура."
    },
    {
     "category": "Јавни (народни) библиотеки",
@@ -255,7 +266,7 @@
     "confirmedInMaster": 30,
     "allInMaster": 30,
     "difference": 20,
-    "note": "Недостасуваат ~21. Можни објаснувања: ДЗС брои централни библиотеки/огранци одделно (ГБСК има 4 централни библиотеки и 16 клонови), или општински библиотеки надвор од COBISS. Потребен е список од ДЗС."
+    "note": "Недостасуваат ~21. Можни објаснувања: ДЗС брои централни библиотеки/огранци одделно (ГБСК има 4 централни библиотеки и 16 клонови), или општински библиотеки надвор од COBISS."
    },
    {
     "category": "Високошколски библиотеки",
@@ -263,14 +274,14 @@
     "confirmedInMaster": 35,
     "allInMaster": 36,
     "difference": 38,
-    "note": "Потврдени: 24 факултетски библиотеки на УКИМ (официјална листа), COBISS-членки, УЈИЕ, УГД, 3 факултети на УКЛО и 3 приватни универзитети. Останатите факултети и високообразовни установи се во лист „Кандидати (непотврдени)“. Можно е ДЗС да брои и висши/стручни школи и академии."
+    "note": "Потврдени: 24 факултетски библиотеки на УКИМ (официјална листа), COBISS-членки, УЈИЕ, УГД, 3 факултети на УКЛО и 3 приватни универзитети. Останатите факултети и високообразовни установи се во лист „Кандидати (непотврдени)“. Можно е ДЗС да брои и висши/стручни школи и академии. НУБ во адресарот од 2013 посебно ги наведува институтските и катедрените библиотеки, што може да објасни дел од разликата."
    },
    {
     "category": "Специјализирани библиотеки",
     "official": 40,
-    "confirmedInMaster": 32,
-    "allInMaster": 32,
-    "difference": 8,
+    "confirmedInMaster": 33,
+    "allInMaster": 33,
+    "difference": 7,
     "note": "Вклучени се и 3 библиотеки исклучени од COBISS во 2023–2025 (Академија за судии, Институт за старословенска култура, Државен архив) – да се провери дали ДЗС ги брои."
    },
    {
@@ -279,14 +290,24 @@
     "confirmedInMaster": 0,
     "allInMaster": 0,
     "difference": 1,
-    "note": "Не е идентификувана во достапните извори."
+    "note": "НУБ во адресарот од 2013 ја води библиотеката на МАНУ како единствена „општонаучна“; во базата таа е специјализирана."
    }
   ]
  },
  "sources": {
-  "averagePerRecord": 3.5,
-  "maxPerRecord": 14,
+  "averagePerRecord": 2.7,
+  "maxPerRecord": 16,
   "bySource": [
+   {
+    "slug": "nub-16-11-2026",
+    "label": "НУБ (16.11.2026)",
+    "count": 537
+   },
+   {
+    "slug": "mon-24-11-2026",
+    "label": "МОН (24.11.2026)",
+    "count": 512
+   },
    {
     "slug": "cobiss-statistika-2024-pdf",
     "label": "COBISS статистика 2024 (PDF)",
@@ -316,6 +337,11 @@
     "slug": "neoficijalen-dokument-opshtinski-biblioteki",
     "label": "Неофицијален документ (општински библиотеки)",
     "count": 42
+   },
+   {
+    "slug": "nub-adresar-2013",
+    "label": "НУБ – адресар 2013",
+    "count": 40
    },
    {
     "slug": "zholti-stranici",

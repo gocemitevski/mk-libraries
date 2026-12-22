@@ -54,8 +54,10 @@ export const LibrarySchema = z.object({
     'ucilisna', 'stranski-centar', 'zdruzenie', 'nepoznato', 'ne-e-biblioteka',
   ]),
   typeLabel: z.string(),
-  /** Групата за /tipovi/[slug] - 6 индексирани страници. */
-  typeGroup: z.enum(['nacionalni', 'javni', 'visokoskolski', 'specijalizirani', 'ogranoci', 'ostanati']),
+  /** Групата за /tipovi/[slug] - 7 индексирани страници. */
+  typeGroup: z.enum(['nacionalni', 'javni', 'visokoskolski', 'specijalizirani', 'ogranoci', 'ucilisni', 'ostanati']),
+  /** Вид на училиште - null кај сите што не се училишни библиотеки. */
+  schoolKind: z.enum(['osnovno', 'sredno']).nullable(),
   dzsCategory: z.string(),
   dzsLabel: z.string(),
   /** „Е библиотека?“ */
@@ -131,6 +133,8 @@ export const CoverageSchema = z.object({
   publicCount: z.number().int().nonnegative(),
   branchCount: z.number().int().nonnegative(),
   otherCount: z.number().int().nonnegative(),
+  /** Училишните се бројат одделно од „останати“. */
+  schoolCount: z.number().int().nonnegative(),
   publicNames: z.array(z.string()),
   culturalHomes: z.string().nullable(),
   priority: z.enum(['high', 'medium', 'none']),
@@ -185,6 +189,14 @@ export const StatsSchema = z.object({
     records: z.number().int(),
     public: z.number().int(),
     excluded: z.number().int(),
+    /** Прикажани библиотеки без училишните - главната бројка на страницата. */
+    libraries: z.number().int(),
+    /** Училишните библиотеки, одделно и по вид на училиште. */
+    schools: z.object({
+      total: z.number().int(),
+      osnovno: z.number().int(),
+      sredno: z.number().int(),
+    }),
     byType: z.array(CountSchema),
     byTypeGroup: z.array(CountSchema),
     /** Само прикажаните записи. */

@@ -11,15 +11,17 @@ per-record provenance.
 
 ## What the project contains
 
-- 152 master records, 144 of them published in the directory; 8 are flagged as "not a
+- 530 master records, 522 of them published in the directory: 139 libraries and, counted
+  separately, 383 school libraries (275 in primary and 108 in secondary schools); 8 are flagged as "not a
   library" and kept out of the index.
-- 81 municipalities and 42 settlements, with a coverage map for the municipalities.
+- 81 municipalities and 157 settlements, with a coverage map for the municipalities.
 - 69 candidate institutions kept separately until their library status is confirmed.
 - Every record carries its sources, verification level and confidence, so each number can be
   traced back to where it came from.
 - The interface is Macedonian-only (this README is for people working on the code).
 
-Data is compiled from the Ministry of Culture (МКТ), COBISS, the Central Registry, the State
+Data is compiled from the National and University Library (НУБ), the Ministry of Culture (МКТ),
+the Ministry of Education and Science (МОН), COBISS, the Central Registry, the State
 Statistical Office (ДЗС), Wikipedia, zk.mk, loc.mk, CompanyWall and other public registers,
 in a fixed order of precedence.
 

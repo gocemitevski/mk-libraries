@@ -56,8 +56,8 @@ Rules:
   its own commit, separate from code changes.
 - `npm run data:check` and `tests/data.test.ts` both compare committed data against a fresh run.
   If they fail, regenerate - do not patch the JSON.
-- The suite currently pins 152 master records (144 public, 8 excluded), 69 candidates, 81
-  municipalities and 42 settlements. Intentional data changes must update the data and the
+- The suite currently pins 530 master records (522 public, of which 383 school libraries, 8 excluded), 69 candidates, 81
+  municipalities and 157 settlements. Intentional data changes must update the data and the
   tests together.
 - Records with `public: false` stay in the data and keep their URL, but are `noindex` and must
   stay out of `sitemap.xml`.

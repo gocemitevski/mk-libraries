@@ -1,6 +1,6 @@
 import { publicLibraries } from '@/lib/data';
 import { toSearchRecord, type SearchRecord } from '@/src/lib/search-index';
-import type { TypeGroup } from '@/src/lib/taxonomy';
+import type { SchoolKind, TypeGroup } from '@/src/lib/taxonomy';
 
 /**
  * Намалени записи за клиентските компоненти.
@@ -23,6 +23,7 @@ export interface DirectoryRecord {
   aliases: string[];
   typeGroup: TypeGroup;
   typeLabel: string;
+  schoolKind: SchoolKind | null;
   verification: { level: 'confirmed' | 'partial' | 'unconfirmed'; label: string };
   location: { place: string; address: string | null; lat: number | null; lon: number | null };
   contacts: { website: string | null; phones: string[] };
@@ -41,6 +42,7 @@ export const directoryIndex: DirectoryRecord[] = publicLibraries.map((l) => ({
   aliases: l.aliases,
   typeGroup: l.typeGroup,
   typeLabel: l.typeLabel,
+  schoolKind: l.schoolKind,
   verification: { level: l.verification.level, label: l.verification.label },
   location: {
     place: l.location.place,

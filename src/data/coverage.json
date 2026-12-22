@@ -5,11 +5,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Боговиње",
@@ -17,11 +18,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 1,
+  "schoolCount": 6,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Босилово",
@@ -29,11 +31,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Брвеница",
@@ -41,11 +44,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Василево",
@@ -53,11 +57,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Вевчани",
@@ -65,11 +70,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Врапчиште",
@@ -77,11 +83,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 4,
   "publicNames": [],
   "culturalHomes": "Општина Врапчиште општинска установа Дом на култура ШОТА с.Неготино Полошко",
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината; има дом/центар за култура во ЦР"
+  "note": "Нема податок за јавна библиотека; има дом/центар за култура во ЦР."
  },
  {
   "name": "Дебрца",
@@ -89,11 +96,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Долнени",
@@ -101,11 +109,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 5,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Дојран",
@@ -113,11 +122,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 0,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Желино",
@@ -125,11 +135,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Зелениково",
@@ -137,11 +148,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 0,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Зрновци",
@@ -149,23 +161,25 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Илинден",
   "slug": "ilinden",
   "publicCount": 0,
-  "branchCount": 0,
+  "branchCount": 1,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [],
   "culturalHomes": null,
-  "priority": "high",
-  "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "priority": "medium",
+  "priorityLabel": "Нема потврдена јавна библиотека",
+  "note": "Огранок „Илинден“ на ГБСК според адресарот на НУБ (2013); не е проверено дали работи."
  },
  {
   "name": "Карбинци",
@@ -173,11 +187,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Конче",
@@ -185,11 +200,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Кривогаштани",
@@ -197,11 +213,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Липково",
@@ -209,11 +226,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 5,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Лозово",
@@ -221,11 +239,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Маврово и Ростуше",
@@ -233,11 +252,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 4,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Македонска Каменица",
@@ -245,11 +265,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": "Културно информативен центар РОМАНСА Македонска Каменица",
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината; има дом/центар за култура во ЦР"
+  "note": "Нема податок за јавна библиотека; има дом/центар за култура во ЦР."
  },
  {
   "name": "Могила",
@@ -257,11 +278,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Новаци",
@@ -269,11 +291,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Ново Село",
@@ -281,11 +304,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": "Општинска установа Дом на културата ЈАНЕ САНДАНСКИ с.Ново Село",
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината; има дом/центар за култура во ЦР"
+  "note": "Нема податок за јавна библиотека; има дом/центар за култура во ЦР."
  },
  {
   "name": "Петровец",
@@ -293,11 +317,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Пласница",
@@ -305,11 +330,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Ранковце",
@@ -317,11 +343,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Росоман",
@@ -329,11 +356,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Сопиште",
@@ -341,11 +369,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Старо Нагоричане",
@@ -353,11 +382,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Студеничани",
@@ -365,11 +395,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Теарце",
@@ -377,11 +408,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 5,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Центар Жупа",
@@ -389,11 +421,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Чашка",
@@ -401,11 +434,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Чучер-Сандево",
@@ -413,11 +447,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "high",
   "priorityLabel": "Нема јавна библиотека",
-  "note": "Барање до општината"
+  "note": "Нема податок за јавна библиотека."
  },
  {
   "name": "Ѓорче Петров",
@@ -425,47 +460,51 @@
   "publicCount": 0,
   "branchCount": 1,
   "otherCount": 0,
+  "schoolCount": 6,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Огранци: „Ѓорче Петров“ (НУБ, 2013)."
  },
  {
   "name": "Аеродром",
   "slug": "aerodrom",
   "publicCount": 0,
-  "branchCount": 0,
-  "otherCount": 0,
+  "branchCount": 3,
+  "otherCount": 1,
+  "schoolCount": 6,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Огранци: „Јане Сандански“, „Кирил Пејчиновиќ“, „Рајко Жинзифов“ (НУБ, 2013)."
  },
  {
   "name": "Бутел",
   "slug": "butel",
   "publicCount": 0,
-  "branchCount": 0,
+  "branchCount": 2,
   "otherCount": 0,
+  "schoolCount": 6,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Огранци: „Ѓорѓи Абаџиев“, „Наум Охридски“ (НУБ, 2013)."
  },
  {
   "name": "Гази Баба",
   "slug": "gazi-baba",
   "publicCount": 0,
-  "branchCount": 0,
-  "otherCount": 0,
+  "branchCount": 2,
+  "otherCount": 7,
+  "schoolCount": 11,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Огранци: „Коле Неделковски“, „Кочо Рацин“ (НУБ, 2013)."
  },
  {
   "name": "Градско",
@@ -473,6 +512,7 @@
   "publicCount": 0,
   "branchCount": 1,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
@@ -483,25 +523,27 @@
   "name": "Карпош",
   "slug": "karposh",
   "publicCount": 0,
-  "branchCount": 1,
-  "otherCount": 0,
+  "branchCount": 2,
+  "otherCount": 12,
+  "schoolCount": 9,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Огранци: „Другарче“, „Карпош“ (НУБ, 2013)."
  },
  {
   "name": "Кисела Вода",
   "slug": "kisela-voda",
   "publicCount": 0,
-  "branchCount": 0,
+  "branchCount": 2,
   "otherCount": 0,
+  "schoolCount": 6,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Огранци: „13 Ноември“, „Јордан Хаџи Константинов – Џинот“ (НУБ, 2013)."
  },
  {
   "name": "Сарај",
@@ -509,23 +551,25 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 7,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Во адресарот на НУБ од 2013 нема огранок во оваа општина."
  },
  {
   "name": "Скопје (општина неутврдена)",
   "slug": "skopje-opshtina-neutvrdena",
   "publicCount": 0,
-  "branchCount": 13,
-  "otherCount": 53,
+  "branchCount": 2,
+  "otherCount": 9,
+  "schoolCount": 28,
   "publicNames": [],
   "culturalHomes": "Јавна установа Дом на култура КОЧО РАЦИН Скопје Република Северна Македонија; Јавна Установа КУЛТУРНО ИНФОРМАТИВЕН ЦЕНТАР - Скопје; Национална установа Центар за култура на турската заедница во Република Северна Македонија - Скопје; Јавна општинска установа ДОМ НА КУЛТУРА БИЛЈАНА БЕЛИЧАНЕЦ Скопје",
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК; записи од Скопје за кои нема податок за општина."
  },
  {
   "name": "Чешиново-Облешево",
@@ -533,6 +577,7 @@
   "publicCount": 0,
   "branchCount": 1,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
@@ -545,11 +590,12 @@
   "publicCount": 0,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [],
   "culturalHomes": null,
   "priority": "medium",
   "priorityLabel": "Нема потврдена јавна библиотека",
-  "note": "Покриено од ГБСК; да се побара распоред на огранците по општини од Град Скопје/ГБСК"
+  "note": "Покриено од ГБСК. Во адресарот на НУБ од 2013 нема огранок во оваа општина."
  },
  {
   "name": "Јегуновце",
@@ -557,6 +603,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [
    "ЈУ Библиотека „Светлина“ – „Drita“"
   ],
@@ -571,6 +618,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [
    "Дом на култура Димитар Беровски, Берово / Библиотека"
   ],
@@ -585,6 +633,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 3,
+  "schoolCount": 18,
   "publicNames": [
    "НУУБ „Св. Климент Охридски“"
   ],
@@ -599,6 +648,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [
    "Дом на култура \"Бранд Петрушев\", Богданци / Библиотека"
   ],
@@ -613,6 +663,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [
    "Дом на културата 25 Мај, Валандово / библиотека"
   ],
@@ -627,6 +678,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 8,
   "publicNames": [
    "Народна библиотека „Гоце Делчев“"
   ],
@@ -641,6 +693,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 5,
   "publicNames": [
    "Народна библиотека „Ванчо Прке“"
   ],
@@ -655,6 +708,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 5,
   "publicNames": [
    "Матична библиотека „Гоце Делчев“"
   ],
@@ -668,7 +722,8 @@
   "slug": "gostivar",
   "publicCount": 1,
   "branchCount": 0,
-  "otherCount": 2,
+  "otherCount": 0,
+  "schoolCount": 11,
   "publicNames": [
    "Национална установа Центар за култура \"АСНОМ\" Гостивар / Библиотека"
   ],
@@ -683,6 +738,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [
    "Национална установа - Центар за култура - Дебар / Библиотека"
   ],
@@ -696,7 +752,8 @@
   "slug": "delchevo",
   "publicCount": 1,
   "branchCount": 0,
-  "otherCount": 1,
+  "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [
    "Матична библиотека „Илинден“"
   ],
@@ -711,6 +768,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [
    "Дом на култура \"Мирка Гинова\", Демир Капија / Библиотека"
   ],
@@ -725,6 +783,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 1,
+  "schoolCount": 3,
   "publicNames": [
    "Дом на Културата \"Илинден\" / Народна библиотека"
   ],
@@ -739,6 +798,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 9,
   "publicNames": [
    "Народна библиотека „Феткин“"
   ],
@@ -752,7 +812,8 @@
   "slug": "kichevo",
   "publicCount": 1,
   "branchCount": 0,
-  "otherCount": 0,
+  "otherCount": 1,
+  "schoolCount": 8,
   "publicNames": [
    "Национална установа - Библиотека \"Кочо Рацин\" - Кичево"
   ],
@@ -767,6 +828,7 @@
   "publicCount": 1,
   "branchCount": 1,
   "otherCount": 0,
+  "schoolCount": 6,
   "publicNames": [
    "Матична библиотека „Искра“"
   ],
@@ -781,6 +843,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [
    "Дом на културата \"Лазар Софијанов\", Кратово / библиотека"
   ],
@@ -795,6 +858,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 1,
+  "schoolCount": 3,
   "publicNames": [
    "НУ Центар за култура - Крива Паланка / библиотека"
   ],
@@ -809,6 +873,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [
    "ОУ Дом на култура \"Наум Наумовски Борче\" - Крушево / Библиотека"
   ],
@@ -823,6 +888,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 17,
   "publicNames": [
    "Библиотека „Тане Георгиевски“"
   ],
@@ -837,6 +903,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [
    "ОУ Дом на култура \"Македонски Брод\" Македонски Брод / Библиотека"
   ],
@@ -851,6 +918,7 @@
   "publicCount": 1,
   "branchCount": 1,
   "otherCount": 0,
+  "schoolCount": 3,
   "publicNames": [
    "Матична библиотека „Страшо Пинџур“"
   ],
@@ -865,6 +933,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 1,
+  "schoolCount": 11,
   "publicNames": [
    "НУ Библиотека „Григор Прличев“"
   ],
@@ -879,6 +948,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 1,
   "publicNames": [
    "Матична библиотека „Кочо Рацин“"
   ],
@@ -893,6 +963,7 @@
   "publicCount": 1,
   "branchCount": 2,
   "otherCount": 4,
+  "schoolCount": 13,
   "publicNames": [
    "Градска библиотека „Борка Талески“"
   ],
@@ -907,6 +978,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 2,
   "publicNames": [
    "Општинска установа Дом на култура \"Злетовски рудар\" / Народна библиотека \"Јане Сандански\""
   ],
@@ -921,6 +993,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 5,
   "publicNames": [
    "Народна библиотека „Браќа Миладиновци“"
   ],
@@ -935,6 +1008,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 6,
   "publicNames": [
    "Општинска установа Дом на култура \"Драги Тозија\" - Ресен / Библиотека"
   ],
@@ -949,6 +1023,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 4,
   "publicNames": [
    "Општинска установа Дом на култура \"Крсте П. Мисирков\" Свети Николе / Библиотека"
   ],
@@ -963,6 +1038,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 13,
   "publicNames": [
    "Национална установа - Центар за култура \"Брака Миладиновци\" - Струга / Библиотека"
   ],
@@ -977,6 +1053,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 0,
+  "schoolCount": 11,
   "publicNames": [
    "Општинска матична библиотека „Благоја Јанков Мучето“"
   ],
@@ -990,7 +1067,8 @@
   "slug": "tetovo",
   "publicCount": 1,
   "branchCount": 0,
-  "otherCount": 4,
+  "otherCount": 3,
+  "schoolCount": 18,
   "publicNames": [
    "НУ Библиотека „Кочо Рацин“"
   ],
@@ -1002,10 +1080,12 @@
  {
   "name": "Центар",
   "slug": "centar",
-  "publicCount": 1,
-  "branchCount": 1,
-  "otherCount": 1,
+  "publicCount": 2,
+  "branchCount": 2,
+  "otherCount": 22,
+  "schoolCount": 8,
   "publicNames": [
+   "НУ НУБ „Св. Климент Охридски“",
    "Градска библиотека „Браќа Миладиновци“"
   ],
   "culturalHomes": null,
@@ -1016,16 +1096,15 @@
  {
   "name": "Чаир",
   "slug": "chair",
-  "publicCount": 1,
-  "branchCount": 0,
-  "otherCount": 1,
-  "publicNames": [
-   "НУ НУБ „Св. Климент Охридски“"
-  ],
+  "publicCount": 0,
+  "branchCount": 1,
+  "otherCount": 3,
+  "schoolCount": 10,
+  "publicNames": [],
   "culturalHomes": null,
-  "priority": "none",
-  "priorityLabel": "Има јавна библиотека",
-  "note": null
+  "priority": "medium",
+  "priorityLabel": "Нема потврдена јавна библиотека",
+  "note": "Покриено од ГБСК. Огранци: „Цветан Димов“ (НУБ, 2013)."
  },
  {
   "name": "Штип",
@@ -1033,6 +1112,7 @@
   "publicCount": 1,
   "branchCount": 0,
   "otherCount": 1,
+  "schoolCount": 10,
   "publicNames": [
    "НУ Библиотека „Гоце Делчев“"
   ],

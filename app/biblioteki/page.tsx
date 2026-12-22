@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Directory } from '@/components/directory';
 import { JsonLd, itemListJsonLd, libraryDescription } from '@/lib/seo';
-import { places, publicLibraries, typeGroups } from '@/lib/data';
+import { places, publicLibraries, stats, typeGroups } from '@/lib/data';
 import { SITE_URL } from '@/lib/seo';
 import { formatNumber, NOUNS, plural } from '@/lib/format';
 import { directoryIndex } from '@/lib/search';
@@ -31,7 +31,8 @@ export default function DirectoryPage() {
       <header className="mt-3 mb-4">
         <h1 className="mb-2">Сите библиотеки</h1>
         <p className="text-secondary mb-0">
-          {formatNumber(publicLibraries.length)} {plural(publicLibraries.length, NOUNS.запис)} во{' '}
+          {formatNumber(stats.totals.libraries)} {plural(stats.totals.libraries, NOUNS.библиотека)} и{' '}
+          {formatNumber(stats.totals.schools.total)} {plural(stats.totals.schools.total, NOUNS['училишна библиотека'])} во{' '}
           {formatNumber(places.length)} {plural(places.length, NOUNS['населено место'])}. Пребарајте по име, краток назив,
           алтернативен назив (алијас) или сигла од COBISS.
         </p>

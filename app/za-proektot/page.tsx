@@ -59,8 +59,8 @@ export default function AboutPage() {
             <div className="row g-3 mb-3">
               {[
                 { n: stats.totals.records, l: `${plural(stats.totals.records, NOUNS.запис)} вкупно` },
-                { n: stats.totals.public, l: 'прикажани во адресарот' },
-                { n: stats.totals.excluded, l: 'исклучени (не се библиотеки)' },
+                { n: stats.totals.libraries, l: 'библиотеки во адресарот' },
+                { n: stats.totals.schools.total, l: 'училишни библиотеки, одделно' },
                 { n: candidates.length, l: 'кандидати во проверка' },
               ].map((s) => (
                 <div className="col-6" key={s.l}>
