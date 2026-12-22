@@ -93,6 +93,11 @@ export function Directory({ records, places, typeGroups }: Props) {
       setSchoolKind(params.get('uciliste') ?? '');
       setPlace(params.get('grad') ?? '');
       setVerifiedOnly(params.get('potvrdeni') === '1');
+      setHasWebsite(params.get('mrezno') === '1');
+      setHasPhone(params.get('telefon') === '1');
+      setHasCoords(params.get('koordinati') === '1');
+      const sortParam = params.get('podredi');
+      setSort(sortParam === 'place' || sortParam === 'fund' ? sortParam : 'name');
       setPage(Math.max(1, Number(params.get('stranica') ?? '1') || 1));
     };
 
@@ -113,10 +118,26 @@ export function Directory({ records, places, typeGroups }: Props) {
     if (activeSchoolKind) params.set('uciliste', activeSchoolKind);
     if (place) params.set('grad', place);
     if (verifiedOnly) params.set('potvrdeni', '1');
+    if (hasWebsite) params.set('mrezno', '1');
+    if (hasPhone) params.set('telefon', '1');
+    if (hasCoords) params.set('koordinati', '1');
+    if (sort !== 'name') params.set('podredi', sort);
     if (page > 1) params.set('stranica', String(page));
     const qs = params.toString();
     window.history.replaceState(window.history.state, '', `${pathname}${qs ? `?${qs}` : ''}`);
-  }, [pathname, query, typeGroup, activeSchoolKind, place, verifiedOnly, page]);
+  }, [
+    pathname,
+    query,
+    typeGroup,
+    activeSchoolKind,
+    place,
+    verifiedOnly,
+    hasWebsite,
+    hasPhone,
+    hasCoords,
+    sort,
+    page,
+  ]);
 
   const fuse = useMemo(
     () =>
