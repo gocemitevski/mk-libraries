@@ -274,7 +274,7 @@ $display-line-height: 1.1;
 $list-group-bg: #fff;
 $list-group-border-color: rgba(39, 34, 32, 0.1);
 $list-group-border-radius: $border-radius;
-$list-group-hover-bg: rgba(39, 34, 32, 0.05);
+$list-group-hover-bg: $gray-100;
 // Табелата е исто парче хартија како картичката. Подразбираното
 // var(--bs-body-bg) ја остава пергаментна, т.е. невидлива врз страницата.
 $table-bg: #fff;
